@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>All Employees</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        min-height: 100vh;
+        font-family: 'Segoe UI', sans-serif;
+      }
+
+      .container {
+        margin-top: 50px;
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      }
+
+      h1 {
+        font-weight: 700;
+        margin-bottom: 25px;
+        color: #333;
+      }
+
+      .table {
+        border-radius: 12px;
+        overflow: hidden;
+      }
+
+      thead {
+        background: linear-gradient(45deg, #36d1dc, #5b86e5);
+        color: white;
+      }
+
+      th, td {
+        text-align: center;
+        vertical-align: middle;
+      }
+
+      tbody tr {
+        transition: all 0.25s ease;
+      }
+
+      tbody tr:hover {
+        background-color: #f1f5ff;
+        transform: scale(1.01);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <h1 class="text-center">All Employees</h1>
+
+      <div class="table-responsive">
+        <table class="table table-striped table-hover">
+          <thead>
+            <tr>
+              <th>First Name</th>
+              <th>Last Name</th>
+              <th>Salary</th>
+              <th>Bonus</th>
+              <th>Phone Number</th>
+              <th>Role</th>
+              <th>Location</th>
+              <th>Department</th>
+              <th>Hiredate</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for emp in emps %}
+            <tr>
+              <td>{{ emp.first_name }}</td>
+              <td>{{ emp.last_name }}</td>
+              <td>{{ emp.salary }}</td>
+              <td>{{ emp.bonus }}</td>
+              <td>{{ emp.phone }}</td>
+              <td>{{ emp.role.name }}</td>
+              <td>{{ emp.dept.location }}</td>
+              <td>{{ emp.dept.name }}</td>
+              <td>{{ emp.hire_date }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+
+        </table>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>
